@@ -25,3 +25,15 @@ SELECT COUNT(*) FROM german_credit WHERE credit_amount IS NULL;
 SELECT COUNT(*) FROM german_credit WHERE duration IS NULL;
 -- purpose
 SELECT COUNT(*) FROM german_credit WHERE purpose IS NULL;
+
+-- 2. Проверка повторяющихся идентификаторов
+-- Цель: определить, встречаются ли одинаковые record_id.
+SELECT COUNT(DISTINCT record_id) FROM german_credit;
+
+-- 3. Проверка полностью совпадающих записей
+-- Цель: найти строки с одинаковыми значениями всех признаков,
+-- исключая технический идентификатор record_id.
+SELECT age, sex, job, housing, saving_accounts, checking_account, credit_amount, duration, purpose, COUNT(*)
+FROM german_credit
+GROUP BY age, sex, job, housing, saving_accounts, checking_account, credit_amount, duration, purpose
+HAVING COUNT(*) > 1;
